@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HASSAN X SOURCE CODE PROTECTOR</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #0f172a;
+            color: #e2e8f0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 650px;
+            background-color: #1e293b;
+            border-radius: 16px;
+            padding: 22px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            border: 1px solid #334155;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 18px;
+        }
+
+        .logo-icon {
+            font-size: 42px;
+            color: #38bdf8;
+            margin-bottom: 8px;
+            display: inline-block;
+        }
+
+        .header h2 {
+            color: #f8fafc;
+            font-size: 22px;
+            letter-spacing: 0.8px;
+        }
+
+        .header p {
+            color: #94a3b8;
+            font-size: 13px;
+            margin-top: 4px;
+        }
+
+        .nav-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 18px;
+            border-bottom: 1px solid #334155;
+            padding-bottom: 10px;
+        }
+
+        .tab-btn {
+            background-color: #0f172a;
+            border: 1px solid #334155;
+            color: #94a3b8;
+            padding: 8px 14px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .tab-btn.active, .tab-btn:hover {
+            background-color: #334155;
+            color: #38bdf8;
+            border-color: #38bdf8;
+        }
+
+        .card {
+            background-color: #0f172a;
+            padding: 18px;
+            border-radius: 12px;
+            border: 1px solid #334155;
+            margin-bottom: 18px;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-group label {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            margin-bottom: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #cbd5e1;
+        }
+
+        .form-group input, .form-group textarea, .result-card textarea {
+            width: 100%;
+            background-color: #1e293b;
+            border: 1px solid #475569;
+            color: #f8fafc;
+            padding: 11px 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s ease;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: #38bdf8;
+        }
+
+        .form-group textarea, .result-card textarea {
+            height: 120px;
+            resize: vertical;
+            font-family: monospace;
+        }
+
+        .file-upload {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .file-name {
+            font-size: 13px;
+            color: #38bdf8;
+            word-break: break-all;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 11px 14px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.12s ease, opacity 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #0284c7, #2563eb);
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            opacity: 0.92;
+        }
+
+        .btn-secondary {
+            background-color: #334155;
+            color: #e2e8f0;
+            width: auto;
+        }
+
+        .result-card h3 {
+            font-size: 15px;
+            color: #4ade80;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .action-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .btn-action {
+            flex: 1 1 120px;
+            background-color: #334155;
+            color: #f8fafc;
+            font-size: 13px;
+        }
+
+        .btn-action:hover {
+            background-color: #475569;
+        }
+
+        .footer {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            margin-top: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <i class="fa-solid fa-shield-halved logo-icon"></i>
+            <h2>HASSAN X SOURCE CODE PROTECTOR</h2>
+            <p>Obfuscate and Protect Your HTML Code</p>
+        </div>
+
+        <div class="nav-tabs">
+            <button type="button" class="tab-btn active" onclick="switchTab('crypt', this)"><i class="fa-solid fa-code"></i> HTML Crypt</button>
+            <button type="button" class="tab-btn" onclick="switchTab('js', this)"><i class="fa-solid fa-lock"></i> JS Obfuscator</button>
+            <button type="button" class="tab-btn" onclick="switchTab('settings', this)"><i class="fa-solid fa-gear"></i> Settings</button>
+        </div>
+
+        <div class="card" id="cryptPanel">
+            <div class="form-group">
+                <label><i class="fa-solid fa-user"></i> Dev Name</label>
+                <input type="text" id="devName" placeholder="HASSAN FF">
+            </div>
+
+            <div class="form-group">
+                <label><i class="fa-solid fa-phone"></i> WhatsApp / Contact Number</label>
+                <input type="text" id="devNumber" placeholder="Enter Your Number...">
+            </div>
+
+            <div class="form-group">
+                <label><i class="fa-solid fa-file-code"></i> Source Code Input</label>
+                <textarea id="sourceCode" placeholder="Paste your HTML code here..."></textarea>
+            </div>
+
+            <div class="file-upload">
+                <input type="file" id="fileInput" accept=".html,.htm,.txt,.js" hidden>
+                <button type="button" class="btn btn-secondary" onclick="document.getElementById('fileInput').click()">
+                    <i class="fa-solid fa-upload"></i> Upload HTML File
+                </button>
+                <span id="fileNameDisplay" class="file-name"></span>
+            </div>
+
+            <button type="button" class="btn btn-primary" onclick="generateProtectedCode()">
+                <i class="fa-solid fa-bolt"></i> Generate HTML
+            </button>
+        </div>
+
+        <div class="card" id="jsPanel" style="display: none;">
+            <div class="form-group">
+                <label><i class="fa-solid fa-lock"></i> JavaScript Input</label>
+                <textarea id="jsInput" placeholder="Paste your JavaScript code here..."></textarea>
+            </div>
+            <button type="button" class="btn btn-primary" onclick="obfuscateJSInput()">
+                <i class="fa-solid fa-shield"></i> Obfuscate JS
+            </button>
+        </div>
+
+        <div class="card" id="settingsPanel" style="display: none;">
+            <div class="form-group">
+                <label><i class="fa-solid fa-triangle-exclamation"></i> Warning Title</label>
+                <input type="text" id="warnTitle" value="Protected Source Code">
+            </div>
+            <div class="form-group">
+                <label><i class="fa-solid fa-message"></i> Warning Message</label>
+                <input type="text" id="warnMsg" value="Direct source viewing is blocked. Contact developer for access.">
+            </div>
+        </div>
+
+        <div class="card result-card" id="resultArea" style="display: none;">
+            <h3><i class="fa-solid fa-circle-check"></i> Protected Code Output</h3>
+            <textarea id="outputCode" readonly></textarea>
+            <div class="action-buttons">
+                <button type="button" class="btn btn-action" onclick="copyCode()"><i class="fa-solid fa-copy"></i> Copy</button>
+                <button type="button" class="btn btn-action" onclick="downloadCode()"><i class="fa-solid fa-download"></i> Download HTML</button>
+                <button type="button" class="btn btn-action" onclick="previewCode()"><i class="fa-solid fa-eye"></i> Live Preview</button>
+            </div>
+        </div>
+
+        <div class="footer">
+            CRAFTED BY HASSAN X HACKER 005
+        </div>
+    </div>
+
+    <script>
+        function toHexEncodedString(str) {
+            var bytes = new TextEncoder().encode(str);
+            var hex = '';
+            for (var i = 0; i < bytes.length; i++) {
+                hex += '\x' + bytes[i].toString(16).padStart(2, '0');
+            }
+            return hex;
+        }
+
+        function escapeHtmlText(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function generateProtectedHTML(name, number, userCode, customTitle, customMsg) {
+            var devName = escapeHtmlText(name || 'HASSAN FF');
+            var devNum = escapeHtmlText(number || 'Enter Your Number...');
+            var warnTitle = escapeHtmlText(customTitle || 'Protected Source Code');
+            var warnMsg = escapeHtmlText(customMsg || 'Direct source viewing is blocked. Contact developer for access.');
+            var encodedPayload = toHexEncodedString(userCode);
+
+            return [
+                '<!DOCTYPE html>',
+                '<html lang="en">',
+                '<head>',
+                '<meta charset="UTF-8">',
+                '<meta name="viewport" content="width=device-width, initial-scale=1.0">',
+                '<title>' + warnTitle + '</title>',
+                '<style>',
+                'body{background:#0d1117;color:#c9d1d9;font-family:Arial,sans-serif;text-align:center;padding:40px 16px;margin:0;}',
+                '.box{max-width:520px;margin:0 auto;background:#161b22;padding:24px;border-radius:12px;border:1px solid #30363d;}',
+                'h1{color:#f85149;font-size:20px;margin-bottom:10px;}',
+                'p{color:#8b949e;font-size:14px;margin-bottom:16px;}',
+                '.meta{background:#0d1117;padding:12px;border-radius:8px;text-align:left;font-size:13px;color:#58a6ff;margin-bottom:14px;border:1px solid #30363d;}',
+                '.decoy{background:#0d1117;color:#6e7681;padding:12px;border-radius:8px;text-align:left;font-family:monospace;font-size:12px;border:1px dashed #30363d;overflow-x:auto;}',
+                '</style>',
+                '</head>',
+                '<body>',
+                '<div class="box">',
+                '<h1>' + warnTitle + '</h1>',
+                '<p>' + warnMsg + '</p>',
+                '<div class="meta"><div>Developer: ' + devName + '</div><div>Contact: ' + devNum + '</div></div>',
+                '<pre class="decoy">// Protected bundle payload
+function unlock(){ return null; }
+/* CRAFTED BY HASSAN X HACKER 005 */</pre>',
+                '</div>',
+                '<scr' + 'ipt>',
+                '(function(){',
+                'var p="' + encodedPayload + '";',
+                'document.open();document.write(p);document.close();',
+                '})();',
+                '</scr' + 'ipt>',
+                '</body>',
+                '</html>'
+            ].join('
+');
+        }
+
+        function obfuscateJSCode(rawJs) {
+            var encodedJs = toHexEncodedString(rawJs);
+            return '(function(){var _0x="' + encodedJs + '";(new Function(_0x))();})();';
+        }
+
+        document.getElementById('fileInput').addEventListener('change', function(e) {
+            var file = e.target.files[0];
+            if (!file) return;
+            document.getElementById('fileNameDisplay').textContent = file.name;
+            var reader = new FileReader();
+            reader.onload = function(evt) {
+                document.getElementById('sourceCode').value = evt.target.result;
+            };
+            reader.readAsText(file);
+        });
+
+        function switchTab(tabName, btnEl) {
+            var tabs = document.querySelectorAll('.tab-btn');
+            for (var i = 0; i < tabs.length; i++) {
+                tabs[i].classList.remove('active');
+            }
+            if (btnEl) btnEl.classList.add('active');
+
+            document.getElementById('cryptPanel').style.display = tabName === 'crypt' ? 'block' : 'none';
+            document.getElementById('jsPanel').style.display = tabName === 'js' ? 'block' : 'none';
+            document.getElementById('settingsPanel').style.display = tabName === 'settings' ? 'block' : 'none';
+        }
+
+        function generateProtectedCode() {
+            var devName = document.getElementById('devName').value.trim();
+            var devNumber = document.getElementById('devNumber').value.trim();
+            var sourceCode = document.getElementById('sourceCode').value;
+            var warnTitle = document.getElementById('warnTitle').value.trim();
+            var warnMsg = document.getElementById('warnMsg').value.trim();
+
+            if (!sourceCode.trim()) {
+                alert('Please paste HTML source code or upload an HTML file first.');
+                return;
+            }
+
+            var protectedHtml = generateProtectedHTML(devName, devNumber, sourceCode, warnTitle, warnMsg);
+            showOutput(protectedHtml);
+        }
+
+        function obfuscateJSInput() {
+            var rawJs = document.getElementById('jsInput').value;
+            if (!rawJs.trim()) {
+                alert('Please paste JavaScript code first.');
+                return;
+            }
+            showOutput(obfuscateJSCode(rawJs));
+        }
+
+        function showOutput(codeText) {
+            document.getElementById('outputCode').value = codeText;
+            document.getElementById('resultArea').style.display = 'block';
+        }
+
+        function copyCode() {
+            var output = document.getElementById('outputCode');
+            if (!output.value) return;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(output.value).then(function() {
+                    alert('Copied to clipboard.');
+                }).catch(function() {
+                    fallbackCopy(output);
+                });
+            } else {
+                fallbackCopy(output);
+            }
+        }
+
+        function fallbackCopy(el) {
+            el.select();
+            document.execCommand('copy');
+            alert('Copied to clipboard.');
+        }
+
+        function downloadCode() {
+            var code = document.getElementById('outputCode').value;
+            if (!code) return;
+            var blob = new Blob([code], { type: 'text/html;charset=utf-8' });
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement('a');
+            a.href = url;
+            a.download = 'protected_index.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function previewCode() {
+            var code = document.getElementById('outputCode').value;
+            if (!code) return;
+            var win = window.open('', '_blank');
+            if (win) {
+                win.document.open();
+                win.document.write(code);
+                win.document.close();
+            } else {
+                alert('Pop-up blocked by browser. Allow pop-ups to preview.');
+            }
+        }
+    </script>
+</body>
+</html>
